@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-11-30",
+  "date_label": "Monday, 30 November 2026",
+  "edition_number": "20261130",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 9,
+  "lead_section": "AI & Technology",
+  "lead_headline": "Trident Framework Proposes Tri-LLM Architecture to Neutralize Agentic Prompt Injections",
+  "lead_dek": "A three-model design isolates untrusted data from execution privileges to prevent indirect prompt injection in dynamic AI agents.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
