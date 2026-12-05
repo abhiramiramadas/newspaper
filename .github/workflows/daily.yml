@@ -1,8 +1,17 @@
 name: Daily Abby
 on:
   schedule:
-    - cron: "30 0 * * *" # 06:00 Asia/Kolkata
+    # GitHub often starts scheduled runs hours late and sometimes drops them.
+    # Two slots, off the busy :00/:30 marks. Whichever runs first builds the
+    # day's edition; the other sees it already exists and skips.
+    - cron: "47 23 * * *" # 05:17 Asia/Kolkata (main run)
+    - cron: "47 6 * * *"  # 12:17 Asia/Kolkata (catch-up if the main run was dropped)
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: "Rebuild today's edition even if it already exists"
+        type: boolean
+        default: true
 permissions:
   contents: write
   pages: write
@@ -26,6 +35,8 @@ jobs:
       - name: Build newspaper edition and archive
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Scheduled runs never overwrite an edition that already exists.
+          SKIP_IF_EXISTS: ${{ github.event_name == 'schedule' || inputs.rebuild == false }}
         run: python scripts/build_issue.py
       - name: Save editions to the repository
         run: |
@@ -36,7 +47,12 @@ jobs:
             echo "No archive changes to save."
           else
             git commit -m "Publish Daily Abby archive edition"
-            git push origin HEAD:main
+            # If main moved while this run was building, rebase onto it and retry.
+            git push origin HEAD:main || {
+              git fetch --depth=50 origin main
+              git rebase origin/main
+              git push origin HEAD:main
+            }
           fi
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,7 +1,8 @@
 {
   "masthead": "THE DAILY ABBY",
   "timezone": "Asia/Kolkata",
-  "schedule": "06:00",
+  "schedule": "05:17",
+  "day_starts_at_hour": 5,
   "interest_weights": {
     "AI & Technology": 50,
     "World, Science & Business": 30,

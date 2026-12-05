@@ -27,6 +27,17 @@ EDITION_ROOT.mkdir(parents=True, exist_ok=True)
 sources = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
 prefs = json.loads((ROOT / "preferences.json").read_text(encoding="utf-8"))
 TIMEZONE = ZoneInfo(prefs.get("timezone", "Asia/Kolkata"))
+# The newspaper "day" starts at this local hour, not at midnight. A run that
+# GitHub starts late (even after midnight) still files under the day it was
+# meant for, so a delayed run can no longer skip a date.
+DAY_STARTS_AT_HOUR = int(prefs.get("day_starts_at_hour", 5))
+
+
+def edition_moment():
+    """Return the local datetime used to name and date this edition."""
+    now = datetime.datetime.now(TIMEZONE)
+    edition_day = (now - datetime.timedelta(hours=DAY_STARTS_AT_HOUR)).date()
+    return now, edition_day
 TEMPLATES = Environment(
     loader=FileSystemLoader(str(ROOT / "app")),
     autoescape=select_autoescape(["html", "xml"]),
@@ -305,6 +316,14 @@ study/productivity, design, culture and curiosity.
 Exclude shopping promotions, affiliate links, generic viral posts, stale content
 and low-value announcements.
 Do not invent facts or claim a source says something absent from its title or summary.
+Headline and dek rules:
+- Each headline must state only what that item's own title/summary says. Never
+  combine claims from different items or upgrade a minor update into a major one.
+- No hype words: bombshell, shocking, stunning, game-changer, revolutionary,
+  breakthrough (unless the source itself uses it), explosive, insane.
+- Newsletter roundups and digests (e.g. "The Download", weekly recaps) cover
+  several topics: headline them as a roundup, not as a single announcement.
+- If the summary is thin, write a plain, modest headline close to the source title.
 Return ONLY valid JSON in this exact shape:
 {{"edition_note":"...","lead_index":0,"stories":[{{"index":0,
 "section":"...","headline":"...","dek":"one sentence",
@@ -489,6 +508,16 @@ def build_archive_page():
 
 
 def main():
+    now, edition_day = edition_moment()
+    date_iso = edition_day.isoformat()
+    edition_dir = EDITION_ROOT / date_iso
+
+    skip_if_exists = os.environ.get("SKIP_IF_EXISTS", "").lower() == "true"
+    if skip_if_exists and (edition_dir / "edition.json").exists():
+        print(f"Edition for {date_iso} already exists; skipping this run.")
+        build_archive_page()
+        return
+
     items = collect()
     if not items:
         # Keep the current archive homepage buildable, but fail the run so that
@@ -501,14 +530,11 @@ def main():
         )
 
     edition = curate(items)
-    now = datetime.datetime.now(TIMEZONE)
-    date_iso = now.date().isoformat()
-    edition_dir = EDITION_ROOT / date_iso
     edition_dir.mkdir(parents=True, exist_ok=True)
 
-    edition["date"] = now.strftime("%A, %d %B %Y")
+    edition["date"] = edition_day.strftime("%A, %d %B %Y")
     edition["date_iso"] = date_iso
-    edition["edition_number"] = now.strftime("%Y%m%d")
+    edition["edition_number"] = edition_day.strftime("%Y%m%d")
     edition["masthead"] = prefs["masthead"]
     edition["reading_time"] = "8–10 MIN READ"
     edition["caught_up"] = "You're caught up. Close the tabs. Go live your day."
