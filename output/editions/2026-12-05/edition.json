@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-05",
+  "date_label": "Saturday, 05 December 2026",
+  "edition_number": "20261205",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 8,
+  "lead_section": "Developer Desk",
+  "lead_headline": "Parallel AI Agents Build and Test Mobile Apps from Scratch",
+  "lead_dek": "A new guide demonstrates how Claude Code and Expo QA Swarms automate cross-platform development.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
