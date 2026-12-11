@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-12",
+  "date_label": "Saturday, 12 December 2026",
+  "edition_number": "20261212",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 12,
+  "lead_section": "AI Dispatch",
+  "lead_headline": "Anthropic Opens Claude Duet Proactive Agent to General Availability",
+  "lead_dek": "The proactive AI agent exits its wait-list phase while rolling out as a standalone application.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
