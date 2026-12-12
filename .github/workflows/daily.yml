@@ -33,12 +33,14 @@ jobs:
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
       - name: Build newspaper edition and archive
+        id: build
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Scheduled runs never overwrite an edition that already exists.
           SKIP_IF_EXISTS: ${{ github.event_name == 'schedule' || inputs.rebuild == false }}
         run: python scripts/build_issue.py
       - name: Save editions to the repository
+        if: steps.build.outputs.skipped != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -55,10 +57,12 @@ jobs:
             }
           fi
       - name: Upload website artifact
+        if: steps.build.outputs.skipped != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: output
       - name: Deploy to GitHub Pages
+        if: steps.build.outputs.skipped != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
     environment:

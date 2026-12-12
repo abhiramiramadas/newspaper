@@ -515,7 +515,10 @@ def main():
     skip_if_exists = os.environ.get("SKIP_IF_EXISTS", "").lower() == "true"
     if skip_if_exists and (edition_dir / "edition.json").exists():
         print(f"Edition for {date_iso} already exists; skipping this run.")
-        build_archive_page()
+        # Tell the workflow there is nothing to save or deploy (the site already has this edition).
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write("skipped=true\n")
         return
 
     items = collect()
