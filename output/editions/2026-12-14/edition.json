@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-14",
+  "date_label": "Monday, 14 December 2026",
+  "edition_number": "20261214",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 12,
+  "lead_section": "Developer Desk",
+  "lead_headline": "Critical Vite Vulnerability Exploited to Target Claude Code and Codex",
+  "lead_dek": "Security researchers identify attacks leveraging a flaw in the Vite development server to inject backdoors into developer environments.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
