@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-16",
+  "date_label": "Wednesday, 16 December 2026",
+  "edition_number": "20261216",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 12,
+  "lead_section": "Developer Desk",
+  "lead_headline": "How a Microsoft Distinguished Engineer Uses AI Agents for Incremental Code Refactoring",
+  "lead_dek": "A real-world port of the Copilot runtime into Rust shows that methodical, bite-sized pull requests beat autonomous free-for-alls.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
