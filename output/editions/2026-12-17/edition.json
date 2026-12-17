@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-17",
+  "date_label": "Thursday, 17 December 2026",
+  "edition_number": "20261217",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 8,
+  "lead_section": "AI Dispatch",
+  "lead_headline": "80-Year-Old Creator Uses Claude to Build 'Wisdom Table' Interactive Discussion Tool",
+  "lead_dek": "An 80-year-old creator built a single-page web application using Claude that simulates dialogue among 79 historical thinkers, writers, and philosophers.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
