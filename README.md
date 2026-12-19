@@ -45,3 +45,9 @@ GEMINI_API_KEY=... python scripts/build_issue.py
 ## Stack
 
 Python · feedparser · Gemini · Jinja2 · Playwright · GitHub Actions · GitHub Pages
+
+## What I learned
+
+**Scheduled runs aren't guaranteed, so plan for a missed alarm.** GitHub can start cron jobs late or skip them when it's busy. So the workflow has two time slots: whichever runs first builds the day's paper, and the second one checks if today's edition exists and skips.
+
+More on [View Source](https://abhiramiramadas.github.io/view-source/projects/newspaper.html), where I explain the tech behind my projects in plain words.
