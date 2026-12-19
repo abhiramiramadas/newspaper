@@ -17,6 +17,8 @@ from google.genai import errors
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from playwright.sync_api import sync_playwright
 
+from substacks import pick_essays
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "output"
@@ -535,6 +537,16 @@ def main():
     edition = curate(items)
     edition_dir.mkdir(parents=True, exist_ok=True)
 
+    # From the Substacks: essays linked, never rewritten. A failure here must
+    # not cost the day's paper.
+    try:
+        edition["essays"], edition["essay_stats"] = pick_essays(
+            sources, prefs, OUT / "substack_seen.json", edition_day
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"Substack section skipped: {exc}")
+        edition["essays"], edition["essay_stats"] = [], {"read": 0, "total": 0}
+
     edition["date"] = edition_day.strftime("%A, %d %B %Y")
     edition["date_iso"] = date_iso
     edition["edition_number"] = edition_day.strftime("%Y%m%d")
@@ -557,6 +569,7 @@ def main():
         "edition_number": edition["edition_number"],
         "masthead": edition["masthead"],
         "story_count": len(edition.get("stories", [])),
+        "essay_count": len(edition.get("essays", [])),
         "lead_section": lead.get("section", "Daily edition"),
         "lead_headline": lead.get(
             "headline", "A new edition of The Daily Abby"

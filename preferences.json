@@ -40,5 +40,37 @@
       "AI agents",
       "developer tools"
     ]
+  },
+  "substacks": {
+    "max_essays": 6,
+    "new_within_days": 3,
+    "dont_repeat_for_days": 21,
+    "interests": {
+      "books": 3,
+      "reading": 2,
+      "literature": 3,
+      "writing": 2,
+      "essay": 2,
+      "internet": 3,
+      "ai": 3,
+      "algorithm": 2,
+      "technology": 2,
+      "psychology": 3,
+      "behaviour": 2,
+      "behavior": 2,
+      "loneliness": 2,
+      "attention": 2,
+      "girlhood": 3,
+      "fashion": 2,
+      "design": 2,
+      "art": 2,
+      "film": 1,
+      "india": 3,
+      "kerala": 4,
+      "history": 2,
+      "science": 2,
+      "notebook": 2,
+      "taste": 2
+    }
   }
 }
