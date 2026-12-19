@@ -4,8 +4,9 @@
   "edition_number": "20261219",
   "masthead": "THE DAILY ABBY",
   "story_count": 11,
+  "essay_count": 2,
   "lead_section": "AI Dispatch",
-  "lead_headline": "Claude Code 2.1.353 Brings MCP Skills to General Availability",
-  "lead_dek": "Anthropic's terminal coding assistant officially rolls out Model Context Protocol skills alongside new terminal visual cues and retirement alerts.",
+  "lead_headline": "Anthropic Expands Safeguards on AI Research",
+  "lead_dek": "The AI lab is establishing stricter internal protocols to govern Claude's role in advancing autonomous artificial intelligence research.",
   "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
 }
