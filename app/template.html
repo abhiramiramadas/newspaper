@@ -29,17 +29,6 @@ h1{font:800 clamp(42px,8vw,82px)/.95 'Playfair Display',serif;letter-spacing:-.0
 .footer strong{font:700 27px 'Playfair Display',serif}.footer p{font-size:12px;color:#d5d0c8;margin:7px 0 0}
 @media(max-width:700px){.sheet{margin:0;padding:18px}.lead{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.lead h2{font-size:31px}}
 @media print{body{background:white}.sheet{max-width:none;margin:0;padding:0;box-shadow:none}.archive-nav{display:none}.story{break-inside:avoid}.lead{break-inside:avoid}a:after{content:""}}
-.essays{margin-top:26px;border-top:4px double var(--ink);padding-top:16px}
-.essays h2{font:800 34px/1 'Playfair Display',serif;margin:6px 0 4px}
-.essays .note{font-size:12px;color:var(--muted);margin:0 0 6px}
-.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 22px}
-.essay{padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.essay img{width:100%;height:120px;object-fit:cover;background:#e7e2d8;margin-bottom:10px}
-.essay h3{font:700 20px/1.15 'Playfair Display',serif;margin:6px 0}
-.essay h3 a{color:inherit;text-decoration:none}
-.essay p{font-size:12px;line-height:1.5;color:#444;margin:6px 0}
-.essay .source a{color:var(--accent);text-decoration:none}
-@media(max-width:700px){.egrid{grid-template-columns:1fr}}
 </style>  <script defer src="https://abhi-radar.vercel.app/r.js" data-site="daily-abby"></script>
 </head><body><main class="sheet">
 <nav class="archive-nav"><a href="../../">← All editions</a><span>{{ edition.date }} · No. {{ edition.edition_number }}</span></nav>
@@ -51,10 +40,5 @@ h1{font:800 clamp(42px,8vw,82px)/.95 'Playfair Display',serif;letter-spacing:-.0
 <section class="grid">{% for s in edition.stories[1:] %}<article class="story">
 {% if s.image %}<img src="{{ s.image }}" alt="">{% endif %}
 <div class="section-label">{{ s.section }}</div><h3>{{ s.headline }}</h3><p><b>{{ s.dek }}</b></p><p>{{ s.summary }}</p><p class="why">{{ s.why_it_matters }}</p><div class="source">{{ s.source }} · <a href="{{ s.url }}">OPEN STORY ↗</a></div></article>{% endfor %}</section>
-{% if edition.essays %}<section class="essays"><div class="section-label">FROM THE SUBSTACKS</div><h2>Worth reading slowly</h2>
-<p class="note">New essays from newsletters I follow, in the writers' own words. Read them on their site.</p>
-<div class="egrid">{% for e in edition.essays %}<article class="essay">{% if e.image %}<img src="{{ e.image }}" alt="" loading="lazy">{% endif %}
-<div class="section-label">{{ e.publication }}</div><h3><a href="{{ e.url }}">{{ e.title }}</a></h3><p>{{ e.subtitle }}</p>
-<div class="source">{{ e.author }}{% if e.minutes %} · {{ e.minutes }} MIN{% endif %}{% if e.paid %} · PAID{% endif %} · <a href="{{ e.url }}">READ ↗</a></div></article>{% endfor %}</div></section>{% endif %}
 <footer class="footer"><strong>You're caught up.</strong><p>{{ edition.caught_up }}</p><p style="font:10px 'DM Mono',monospace;letter-spacing:.08em;margin-top:12px">THE DAILY ABBY · END OF EDITION</p></footer>
 </main></body></html>

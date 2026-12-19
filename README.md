@@ -13,9 +13,8 @@ Every day at 05:17 IST, a GitHub Action pulls stories from news feeds and YouTub
 1. **Collect.** `sources.json` lists the RSS feeds and YouTube channels, each assigned to a section.
 2. **Pick and write.** `scripts/build_issue.py` scores stories against my interests in `preferences.json` (topic weights, reading length, max stories). Gemini then writes the headline, standfirst and body for each pick.
 3. **Lay out.** Jinja renders `app/template.html` into the edition, and Playwright prints it to PDF.
-4. **From the Substacks.** A last page picks up to six new essays from the newsletters in `sources.json` → `substacks` (one per writer, never the same essay twice in three weeks). These are *not* rewritten: each keeps the writer's own headline and subtitle and links to their site. See `scripts/substacks.py`.
-5. **Archive.** The edition is saved to `output/editions/YYYY-MM-DD/`, and `app/archive_template.html` rebuilds the homepage as a searchable list of past issues.
-6. **Publish.** The workflow commits `output/` back to `main` and deploys it to GitHub Pages.
+4. **Archive.** The edition is saved to `output/editions/YYYY-MM-DD/`, and `app/archive_template.html` rebuilds the homepage as a searchable list of past issues.
+5. **Publish.** The workflow commits `output/` back to `main` and deploys it to GitHub Pages.
 
 The workflow has two time slots, because GitHub sometimes delays or drops scheduled runs. Whichever slot runs first builds the day's paper, and the other one skips.
 
