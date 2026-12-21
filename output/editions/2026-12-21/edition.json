@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-21",
+  "date_label": "Monday, 21 December 2026",
+  "edition_number": "20261221",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 8,
+  "lead_section": "AI Dispatch",
+  "lead_headline": "Anthropic Releases Rattle, a Rust-Like Language Designed for AI Code Generation",
+  "lead_dek": "The AI research firm introduces a new programming language tailored for environments where models write most software.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
