@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-28",
+  "date_label": "Monday, 28 December 2026",
+  "edition_number": "20261228",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 11,
+  "lead_section": "Developer Tools & AI",
+  "lead_headline": "Benchmarking CLAUDE.md, Subagents, and Prompts Across Six Configuration Methods",
+  "lead_dek": "A systematic evaluation tests how Anthropic's Claude adheres to instruction sets when configured through different framework methods.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
