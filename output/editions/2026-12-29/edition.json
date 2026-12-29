@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-29",
+  "date_label": "Tuesday, 29 December 2026",
+  "edition_number": "20261229",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 11,
+  "lead_section": "AI & Technology",
+  "lead_headline": "Anthropic Removes Claude Desktop Module Following Device Data Backlash",
+  "lead_dek": "The company pulled a background component after users discovered it was running scans on local computer environments.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
