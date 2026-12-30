@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-30",
+  "date_label": "Wednesday, 30 December 2026",
+  "edition_number": "20261230",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 12,
+  "lead_section": "AI & Technology",
+  "lead_headline": "Anthropic Removes Claude Desktop Tracking Module After Backlash",
+  "lead_dek": "The company disabled device fingerprinting components across desktop and mobile builds following user scrutiny over background scanning.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
