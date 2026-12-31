@@ -1,0 +1,11 @@
+{
+  "date_iso": "2026-12-31",
+  "date_label": "Thursday, 31 December 2026",
+  "edition_number": "20261231",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 10,
+  "lead_section": "AI Dispatch",
+  "lead_headline": "Reports Detail SpaceX’s Use of Anthropic Data to Train Grok",
+  "lead_dek": "SpaceX used output from Anthropic's Claude models to train its Grok AI model, leading to disputes over data access.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
