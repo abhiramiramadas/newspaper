@@ -1,0 +1,11 @@
+{
+  "date_iso": "2027-01-01",
+  "date_label": "Friday, 01 January 2027",
+  "edition_number": "20270101",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 10,
+  "lead_section": "AI Dispatch",
+  "lead_headline": "Claude Desktop Telemetry Sent Plaintext Chat Titles to External Analytics Service",
+  "lead_dek": "Telemetry streams contained unencrypted chat titles, URLs, and hardware identifiers without enterprise exemptions.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
