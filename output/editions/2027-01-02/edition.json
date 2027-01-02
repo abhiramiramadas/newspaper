@@ -1,0 +1,11 @@
+{
+  "date_iso": "2027-01-02",
+  "date_label": "Saturday, 02 January 2027",
+  "edition_number": "20270102",
+  "masthead": "THE DAILY ABBY",
+  "story_count": 10,
+  "lead_section": "AI Dispatch",
+  "lead_headline": "Anthropic to Audit Data Practices and Vendor Ties After Privacy Incidents",
+  "lead_dek": "The AI developer is reviewing internal safeguards and external vendor relationships following recent data handling disclosures.",
+  "curation_mode": "AI-curated (gemini-3.8-flash with fallback support)"
+}
